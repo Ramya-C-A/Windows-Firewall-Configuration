@@ -1,0 +1,20 @@
+# Check Windows Firewall status
+Get-NetFirewallProfile
+
+# List enabled firewall rules
+Get-NetFirewallRule -Enabled True |
+Select-Object DisplayName, Direction, Action, Profile
+
+# Create an inbound rule to block TCP port 23
+New-NetFirewallRule -DisplayName "Task4 - Block Inbound TCP Port 23" -Direction Inbound -Protocol TCP -LocalPort 23 -Action Block -Profile Any
+
+# Verify the firewall rule
+Get-NetFirewallRule -DisplayName "Task4 - Block Inbound TCP Port 23" |
+Format-List DisplayName, Enabled, Direction, Action, Profile
+
+# Verify port details
+Get-NetFirewallRule -DisplayName "Task4 - Block Inbound TCP Port 23" |
+Get-NetFirewallPortFilter
+
+# Remove the test rule after verification
+Remove-NetFirewallRule -DisplayName "Task4 - Block Inbound TCP Port 23"
